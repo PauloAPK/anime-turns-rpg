@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100b20">
+  <title>Anime Turns RPG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header>
+      <h1>ANIME TURNS RPG</h1>
+      <p>O destino dos guerreiros começa agora!</p>
+    </header>
+
+    <section class="battle">
+      <h2>CAMPO DE BATALHA</h2>
+      <div class="enemy">
+        <div class="portrait">👹</div>
+        <h3>Demônio Sombrio</h3>
+        <div class="health"><div id="enemyHealth"></div></div>
+        <p id="enemyHP">HP: 1000 / 1000</p>
+      </div>
+
+      <div class="team" id="team"></div>
+    </section>
+
+    <section class="actions">
+      <h2>Seu turno</h2>
+      <p id="message">Escolha um personagem para atacar!</p>
+      <button onclick="attack()">⚔️ Ataque</button>
+      <button onclick="special()">🔥 Poder especial</button>
+      <button onclick="heal()">💚 Curar equipe</button>
+    </section>
+
+    <section class="settings">
+      <h3>Configurações de áudio</h3>
+      <label>Música
+        <input type="range" min="0" max="100" value="60">
+      </label>
+      <label>Vozes
+        <select id="language">
+          <option value="pt">Português brasileiro</option>
+          <option value="jp">Japonês</option>
+        </select>
+      </label>
+      <p>Legendas em português</p>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
