@@ -159,3 +159,125 @@ button:active {
     font-size: 23px;
   }
 }
+
+/* SISTEMA GACHA */
+
+#gachaScreen {
+  margin-top: 25px;
+  padding: 18px;
+  background: linear-gradient(145deg, #19102e, #291443);
+  border: 1px solid #8751c9;
+  border-radius: 18px;
+}
+
+.gacha-header {
+  text-align: center;
+}
+
+.gacha-header h2 {
+  color: #d7aaff;
+  text-shadow: 0 0 15px #a34cff;
+}
+
+.currency {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px;
+  background: #100b20;
+  border-radius: 12px;
+  color: #f1d8ff;
+}
+
+.banner {
+  margin-top: 18px;
+  padding: 22px 10px;
+  text-align: center;
+  background: radial-gradient(circle, #6035a1, #170e30 75%);
+  border: 1px solid #a66bff;
+  border-radius: 15px;
+}
+
+.portal {
+  font-size: 85px;
+  animation: portalGlow 2s infinite alternate;
+}
+
+@keyframes portalGlow {
+  from {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px #8a4cff);
+  }
+  to {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 30px #d9aaff);
+  }
+}
+
+.summon-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.summon-buttons button {
+  padding: 14px 5px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(135deg, #7139bd, #b044ee);
+  border: 1px solid #d5a1ff;
+  border-radius: 10px;
+}
+
+#summonResults,
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.gacha-card {
+  text-align: center;
+  padding: 12px 5px;
+  background: linear-gradient(145deg, #322044, #171024);
+  border: 2px solid #777;
+  border-radius: 12px;
+  animation: cardAppear .4s ease-out;
+}
+
+.gacha-card div {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.gacha-card strong,
+.gacha-card small {
+  display: block;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.gacha-card small {
+  color: #c9b8dd;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (min-width: 600px) {
+  #summonResults,
+  .collection-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
