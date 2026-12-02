@@ -1,19 +1,9 @@
 
-// ANIME TURNS RPG - SISTEMA DE BATALHA
-
-const heroes = gachaData.selectedTeam
-  .map(id => characters.find(c => c.id === id))
-  .filter(Boolean)
-  .map(c => ({
-    ...c,
-    max: c.hp,
-    currentHP: c.hp
-  }));
-
+let heroes = [];
 let enemyHP = 1000;
 let selected = 0;
 let turn = "player";
-let battleOver = false;
+let battleOver = true;
 
 const team = document.getElementById("team");
 
@@ -21,19 +11,36 @@ function message(text) {
   document.getElementById("message").textContent = text;
 }
 
+function startBattle() {
+  const selectedCharacters = gachaData.selectedTeam
+    .map(id => characters.find(c => c.id === id))
+    .filter(Boolean);
+
+  if (selectedCharacters.length !== 5) {
+    message("Você precisa escolher cinco personagens no Gacha!");
+    return;
+  }
+
+  heroes = selectedCharacters.map(c => ({
+    ...c,
+    max: c.hp,
+    currentHP: c.hp
+  }));
+
+  enemyHP = 1000;
+  selected = 0;
+  turn = "player";
+  battleOver = false;
+
+  render();
+  message("⚔️ Batalha iniciada! Sua equipe está pronta!");
+}
+
 function render() {
   team.innerHTML = "";
 
-  if (heroes.length === 0) {
-    team.innerHTML = `
-      <p>Nenhum guerreiro selecionado!
-      Vá ao Gacha e escolha seus personagens.</p>
-    `;
-  }
-
   heroes.forEach((hero, index) => {
     const card = document.createElement("div");
-
     card.className = "hero" +
       (selected === index ? " selected" : "");
 
@@ -44,14 +51,10 @@ function render() {
       <p>${hero.rarity}</p>
       <p>HP: ${hero.currentHP}/${hero.max}</p>
       <p>ATQ: ${hero.power}</p>
-      <button onclick="selectHero(${index})">
-        Selecionar
-      </button>
+      <button onclick="selectHero(${index})">Selecionar</button>
     `;
 
-    if (hero.currentHP <= 0) {
-      card.style.opacity = "0.4";
-    }
+    if (hero.currentHP <= 0) card.style.opacity = "0.4";
 
     team.appendChild(card);
   });
@@ -65,34 +68,21 @@ function render() {
 
 function selectHero(index) {
   if (turn !== "player" || battleOver) return;
-
-  if (!heroes[index] || heroes[index].currentHP <= 0) {
-    message("Esse guerreiro está derrotado!");
-    return;
-  }
+  if (heroes[index].currentHP <= 0) return;
 
   selected = index;
   render();
-
-  message(heroes[index].name + " está pronto para lutar!");
+  message(heroes[index].name + " está pronto!");
 }
 
 function attack() {
   if (turn !== "player" || battleOver) return;
 
   const hero = heroes[selected];
-
-  if (!hero || hero.currentHP <= 0) {
-    message("Selecione um guerreiro vivo!");
-    return;
-  }
+  if (!hero || hero.currentHP <= 0) return;
 
   enemyHP = Math.max(0, enemyHP - hero.power);
-
-  message(
-    hero.name + " atacou usando " +
-    hero.element + "! Dano: " + hero.power
-  );
+  message(hero.name + " atacou! Dano: " + hero.power);
 
   finishPlayerTurn();
 }
@@ -101,20 +91,12 @@ function special() {
   if (turn !== "player" || battleOver) return;
 
   const hero = heroes[selected];
-
-  if (!hero || hero.currentHP <= 0) {
-    message("Selecione um guerreiro vivo!");
-    return;
-  }
+  if (!hero || hero.currentHP <= 0) return;
 
   const damage = hero.power * 2;
-
   enemyHP = Math.max(0, enemyHP - damage);
 
-  message(
-    hero.name + " liberou seu poder especial! " +
-    damage + " de dano!"
-  );
+  message(hero.name + " usou seu poder especial! Dano: " + damage);
 
   finishPlayerTurn();
 }
@@ -122,19 +104,13 @@ function special() {
 function heal() {
   if (turn !== "player" || battleOver) return;
 
-  if (heroes.length === 0) return;
-
   heroes.forEach(hero => {
     if (hero.currentHP > 0) {
-      hero.currentHP = Math.min(
-        hero.max,
-        hero.currentHP + 80
-      );
+      hero.currentHP = Math.min(hero.max, hero.currentHP + 80);
     }
   });
 
-  message("Sua equipe recuperou 80 pontos de vida!");
-
+  message("Sua equipe recuperou vida!");
   finishPlayerTurn();
 }
 
@@ -143,7 +119,7 @@ function finishPlayerTurn() {
 
   if (enemyHP <= 0) {
     battleOver = true;
-    message("🏆 VITÓRIA! O inimigo foi derrotado!");
+    message("🏆 VITÓRIA!");
     return;
   }
 
@@ -154,55 +130,31 @@ function finishPlayerTurn() {
 function enemyAttack() {
   if (battleOver) return;
 
-  const alive = heroes.filter(
-    hero => hero.currentHP > 0
-  );
+  const alive = heroes.filter(h => h.currentHP > 0);
 
   if (alive.length === 0) {
     battleOver = true;
-    message("💀 DERROTA! Sua equipe foi derrotada!");
+    message("💀 DERROTA!");
     return;
   }
 
-  const target =
-    alive[Math.floor(Math.random() * alive.length)];
-
-  const damage = 70;
-
-  target.currentHP = Math.max(
-    0,
-    target.currentHP - damage
-  );
+  const target = alive[Math.floor(Math.random() * alive.length)];
+  target.currentHP = Math.max(0, target.currentHP - 70);
 
   render();
 
-  message(
-    "O inimigo atacou " + target.name +
-    " causando " + damage + " de dano!"
-  );
-
-  if (heroes.every(hero => hero.currentHP <= 0)) {
+  if (heroes.every(h => h.currentHP <= 0)) {
     battleOver = true;
-    message("💀 DERROTA! Sua equipe foi derrotada!");
+    message("💀 Sua equipe foi derrotada!");
     return;
   }
 
   turn = "player";
-
-  const next = heroes.findIndex(
-    hero => hero.currentHP > 0
-  );
-
-  selected = next;
+  selected = heroes.findIndex(h => h.currentHP > 0);
 
   render();
   message("Seu turno! Escolha sua próxima ação.");
 }
 
 render();
-
-if (heroes.length === 0) {
-  message("Vá ao Gacha, invoque personagens e monte sua equipe!");
-} else {
-  message("Sua equipe está pronta para a batalha!");
-}
+message("Monte sua equipe no Gacha e inicie uma batalha!");
