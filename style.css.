@@ -1,0 +1,161 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #100b20;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.game {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 18px;
+}
+
+header {
+  text-align: center;
+  padding: 20px 5px;
+}
+
+header h1 {
+  color: #b58aff;
+  font-size: 28px;
+  text-shadow: 0 0 15px #803cff;
+}
+
+header p {
+  color: #bdb2d5;
+}
+
+.battle {
+  background: linear-gradient(145deg, #25163e, #120d24);
+  border: 1px solid #7142a8;
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 0 20px #5923a544;
+}
+
+.battle h2 {
+  color: #d3b5ff;
+}
+
+.enemy {
+  margin: 25px auto;
+}
+
+.portrait {
+  font-size: 75px;
+  filter: drop-shadow(0 0 15px #ff315c);
+}
+
+.health {
+  background: #45364d;
+  height: 13px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px auto;
+  max-width: 250px;
+}
+
+#enemyHealth {
+  width: 100%;
+  height: 100%;
+  background: #ff315c;
+  transition: width .3s;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.hero {
+  background: #302044;
+  border: 1px solid #8052b9;
+  border-radius: 12px;
+  padding: 12px 5px;
+}
+
+.hero.selected {
+  border: 2px solid #d2a3ff;
+  box-shadow: 0 0 15px #a65cff;
+}
+
+.hero .face {
+  font-size: 38px;
+}
+
+.hero p {
+  margin: 5px;
+  font-size: 13px;
+}
+
+.hero button {
+  background: #7540b5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  margin-top: 5px;
+}
+
+.actions, .settings {
+  background: #201632;
+  border-radius: 15px;
+  padding: 18px;
+  margin-top: 18px;
+}
+
+.actions h2, .settings h3 {
+  color: #c9a0ff;
+}
+
+.actions button {
+  background: linear-gradient(90deg, #793ee1, #a24bff);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px;
+  margin: 5px 3px;
+  font-weight: bold;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#message {
+  color: #e1cfff;
+  min-height: 24px;
+}
+
+.settings label {
+  display: block;
+  margin: 15px 0;
+}
+
+.settings input, .settings select {
+  margin-left: 10px;
+}
+
+@media (max-width: 400px) {
+  .game {
+    padding: 10px;
+  }
+
+  header h1 {
+    font-size: 23px;
+  }
+}
