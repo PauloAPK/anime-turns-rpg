@@ -5,279 +5,201 @@
 
 body {
   margin: 0;
-  background: #100b20;
+  background: #090b18;
   color: white;
   font-family: Arial, sans-serif;
 }
 
 .game {
   width: 100%;
-  max-width: 900px;
+  max-width: 1100px;
   margin: auto;
-  padding: 18px;
+  padding: 15px;
 }
 
 header {
   text-align: center;
-  padding: 20px 5px;
+  padding: 18px 5px;
+  background: linear-gradient(120deg, #24144c, #111b3b);
+  border: 1px solid #6245a8;
+  border-radius: 14px;
+  margin-bottom: 15px;
 }
 
 header h1 {
-  color: #b58aff;
-  font-size: 28px;
-  text-shadow: 0 0 15px #803cff;
+  margin: 0;
+  color: #e8c8ff;
+  font-size: 25px;
+  letter-spacing: 3px;
 }
 
-header p {
-  color: #bdb2d5;
+header span {
+  display: block;
+  margin-top: 8px;
+  color: #a99acb;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 .battle {
-  background: linear-gradient(145deg, #25163e, #120d24);
-  border: 1px solid #7142a8;
-  border-radius: 18px;
-  padding: 20px;
-  text-align: center;
-  box-shadow: 0 0 20px #5923a544;
+  background: #121629;
+  border: 1px solid #343b61;
+  border-radius: 15px;
+  padding: 12px;
 }
 
-.battle h2 {
-  color: #d3b5ff;
+.stage {
+  min-height: 440px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 15px 8px;
+  background:
+    radial-gradient(ellipse at 50% 70%, #44315f 0%, transparent 65%),
+    linear-gradient(#172443, #25203d 65%, #101326);
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 65px;
+  background: linear-gradient(transparent, #090b18);
+  pointer-events: none;
 }
 
 .enemy {
-  margin: 25px auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
 }
 
-.portrait {
-  font-size: 75px;
-  filter: drop-shadow(0 0 15px #ff315c);
+.enemy-art {
+  font-size: 95px;
+  filter: drop-shadow(0 0 18px #a94cff);
+  animation: float 3s ease-in-out infinite;
+}
+
+.enemy h2 {
+  margin: 5px;
+  font-size: 17px;
 }
 
 .health {
-  background: #45364d;
-  height: 13px;
+  width: 75%;
+  max-width: 260px;
+  height: 10px;
+  margin: 8px auto;
+  background: #3c1728;
+  border: 1px solid #ff6680;
   border-radius: 20px;
   overflow: hidden;
-  margin: 10px auto;
-  max-width: 250px;
 }
 
 #enemyHealth {
   width: 100%;
   height: 100%;
-  background: #ff315c;
-  transition: width .3s;
+  background: linear-gradient(90deg, #ff365c, #ff9b55);
+}
+
+#enemyHP {
+  font-size: 12px;
+  margin: 5px;
 }
 
 .team {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  margin-top: 25px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 5px;
+  position: relative;
+  z-index: 2;
+  margin-top: 35px;
 }
 
 .hero {
-  background: #302044;
-  border: 1px solid #8052b9;
-  border-radius: 12px;
-  padding: 12px 5px;
+  min-width: 0;
+  text-align: center;
+  padding: 7px 2px;
+  background: #1b2440;
+  border: 1px solid #5d5793;
+  border-radius: 10px;
+  font-size: 10px;
+  overflow-wrap: anywhere;
 }
 
 .hero.selected {
-  border: 2px solid #d2a3ff;
-  box-shadow: 0 0 15px #a65cff;
+  border: 2px solid #e4c0ff;
+  background: #39265f;
+  box-shadow: 0 0 15px #9b62ff;
 }
 
 .hero .face {
-  font-size: 38px;
+  font-size: 35px;
+  margin-bottom: 5px;
 }
 
 .hero p {
-  margin: 5px;
-  font-size: 13px;
+  margin: 4px 0;
 }
 
 .hero button {
-  background: #7540b5;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 8px;
-  margin-top: 5px;
+  padding: 6px 3px;
+  font-size: 10px;
 }
 
-.actions, .settings {
-  background: #201632;
-  border-radius: 15px;
-  padding: 18px;
-  margin-top: 18px;
+.battle-message {
+  padding: 14px 5px;
+  color: #e5d3ff;
+  text-align: center;
+  font-size: 13px;
 }
 
-.actions h2, .settings h3 {
-  color: #c9a0ff;
-}
-
-.actions button {
-  background: linear-gradient(90deg, #793ee1, #a24bff);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 13px;
-  margin: 5px 3px;
-  font-weight: bold;
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
 }
 
 button {
+  border: 1px solid #8061d8;
+  border-radius: 9px;
+  padding: 13px 8px;
+  color: white;
+  background: linear-gradient(135deg, #6335a6, #30245e);
+  font-weight: bold;
   cursor: pointer;
 }
 
 button:active {
-  transform: scale(.96);
+  transform: scale(.97);
 }
-
-#message {
-  color: #e1cfff;
-  min-height: 24px;
-}
-
-.settings label {
-  display: block;
-  margin: 15px 0;
-}
-
-.settings input, .settings select {
-  margin-left: 10px;
-}
-
-@media (max-width: 400px) {
-  .game {
-    padding: 10px;
-  }
-
-  header h1 {
-    font-size: 23px;
-  }
-}
-
-/* SISTEMA GACHA */
 
 #gachaScreen {
-  margin-top: 25px;
-  padding: 18px;
-  background: linear-gradient(145deg, #19102e, #291443);
-  border: 1px solid #8751c9;
-  border-radius: 18px;
-}
-
-.gacha-header {
-  text-align: center;
-}
-
-.gacha-header h2 {
-  color: #d7aaff;
-  text-shadow: 0 0 15px #a34cff;
-}
-
-.currency {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 15px;
-  background: #100b20;
-  border-radius: 12px;
-  color: #f1d8ff;
-}
-
-.banner {
-  margin-top: 18px;
-  padding: 22px 10px;
-  text-align: center;
-  background: radial-gradient(circle, #6035a1, #170e30 75%);
-  border: 1px solid #a66bff;
-  border-radius: 15px;
-}
-
-.portal {
-  font-size: 85px;
-  animation: portalGlow 2s infinite alternate;
-}
-
-@keyframes portalGlow {
-  from {
-    transform: scale(1);
-    filter: drop-shadow(0 0 8px #8a4cff);
-  }
-  to {
-    transform: scale(1.12);
-    filter: drop-shadow(0 0 30px #d9aaff);
-  }
-}
-
-.summon-buttons {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 18px;
-}
-
-.summon-buttons button {
-  padding: 14px 5px;
-  color: white;
-  font-weight: bold;
-  background: linear-gradient(135deg, #7139bd, #b044ee);
-  border: 1px solid #d5a1ff;
-  border-radius: 10px;
-}
-
-#summonResults,
-.collection-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
   margin-top: 15px;
 }
 
-.gacha-card {
-  text-align: center;
-  padding: 12px 5px;
-  background: linear-gradient(145deg, #322044, #171024);
-  border: 2px solid #777;
-  border-radius: 12px;
-  animation: cardAppear .4s ease-out;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-.gacha-card div {
-  font-size: 40px;
-  margin-bottom: 8px;
-}
-
-.gacha-card strong,
-.gacha-card small {
-  display: block;
-  margin: 5px 0;
-  overflow-wrap: anywhere;
-}
-
-.gacha-card small {
-  color: #c9b8dd;
-}
-
-@keyframes cardAppear {
-  from {
-    opacity: 0;
-    transform: translateY(15px) scale(.85);
+@media (max-width: 420px) {
+  .game {
+    padding: 8px;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
-@media (min-width: 600px) {
-  #summonResults,
-  .collection-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+  header h1 {
+    font-size: 20px;
+  }
+
+  .stage {
+    min-height: 390px;
+  }
+
+  .hero .face {
+    font-size: 28px;
   }
 }
